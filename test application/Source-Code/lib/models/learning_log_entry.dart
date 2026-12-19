@@ -21,6 +21,7 @@ class LearningLogEntry {
   LearningLogEntry copyWith({
     String? id,
     String? topicId,
+    bool clearTopicId = false,
     String? title,
     String? notes,
     String? category,
@@ -29,7 +30,7 @@ class LearningLogEntry {
   }) {
     return LearningLogEntry(
       id: id ?? this.id,
-      topicId: topicId ?? this.topicId,
+      topicId: clearTopicId ? null : (topicId ?? this.topicId),
       title: title ?? this.title,
       notes: notes ?? this.notes,
       category: category ?? this.category,

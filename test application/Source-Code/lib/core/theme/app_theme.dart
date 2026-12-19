@@ -14,6 +14,7 @@ abstract final class AppTheme {
       onError: Colors.white,
       surface: AppColors.cardLight,
       onSurface: Color(0xFF16202A),
+      surfaceContainerHighest: Color(0xFFE7EDF3),
     );
 
     return ThemeData(
@@ -31,6 +32,18 @@ abstract final class AppTheme {
         indicatorColor: Color(0xFFD6E4F0),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.cardLight,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+        ),
+      ),
     );
   }
 
@@ -44,6 +57,7 @@ abstract final class AppTheme {
       onError: Color(0xFF3B0907),
       surface: AppColors.cardDark,
       onSurface: Color(0xFFE7EDF3),
+      surfaceContainerHighest: Color(0xFF243447),
     );
 
     return ThemeData(
@@ -60,6 +74,18 @@ abstract final class AppTheme {
         backgroundColor: AppColors.cardDark,
         indicatorColor: Color(0xFF264059),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.cardDark,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFF33475B)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFF33475B)),
+        ),
       ),
     );
   }

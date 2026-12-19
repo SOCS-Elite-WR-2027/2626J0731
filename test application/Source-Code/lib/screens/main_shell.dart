@@ -23,26 +23,31 @@ class _MainShellState extends State<MainShell> {
     'Progress',
   ];
 
-  static const List<Widget> _screens = <Widget>[
-    HomeScreen(),
-    TopicsScreen(),
-    ChecklistScreen(),
-    ProgressScreen(),
-  ];
+  void _selectTab(int index) {
+    if (index == _selectedIndex || index < 0 || index >= _titles.length) {
+      return;
+    }
+    setState(() => _selectedIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final List<Widget> screens = <Widget>[
+      HomeScreen(onNavigateTab: _selectTab),
+      const TopicsScreen(),
+      const ChecklistScreen(),
+      const ProgressScreen(),
+    ];
+
     return Scaffold(
       appBar: AppBar(title: Text(_titles[_selectedIndex])),
       body: IndexedStack(
         index: _selectedIndex,
-        children: _screens,
+        children: screens,
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
-        onDestinationSelected: (int index) {
-          setState(() => _selectedIndex = index);
-        },
+        onDestinationSelected: _selectTab,
         destinations: const <NavigationDestination>[
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
